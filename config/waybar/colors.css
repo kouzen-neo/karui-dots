@@ -1,0 +1,29 @@
+/* CSS variables for Waybar
+ * You can add it to wallust.toml with:
+
+waybar = { src = "waybar.css", dst = "~/.config/waybar/colors.css" }
+
+ * And then in you waybar 'style.css' file, import it with:
+
+@import url("colors.css");
+ */
+
+@define-color cursor #90A3B4;
+@define-color background #0E1212;
+@define-color foreground #BAB1B2;
+@define-color color0  #323231;
+@define-color color1  #675356;
+@define-color color2  #5F6A6A;
+@define-color color3  #788674;
+@define-color color4  #A8836F;
+@define-color color5  #6694B6;
+@define-color color6  #C7C9C4;
+@define-color color7  #948889;
+@define-color color8  #685F60;
+@define-color color9  #675356;
+@define-color color10 #5F6A6A;
+@define-color color11 #788674;
+@define-color color12 #A8836F;
+@define-color color13 #6694B6;
+@define-color color14 #C7C9C4;
+@define-color color15 #948889;

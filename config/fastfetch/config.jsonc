@@ -1,0 +1,108 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "builtin",
+    "source": "arch",
+    "color": {
+      "1": "cyan",
+      "2": "blue"
+    },
+    "padding": {
+      "top": 1,
+      "right": 2
+    }
+  },
+  "display": {
+    "separator": ""
+  },
+  "modules": [
+    {
+      "type": "custom",
+      "format": "\u001b[36m󰽢 System\u001b[0m"
+    },
+    {
+      "type": "custom",
+      "format": "\u001b[90m────────────────────────────────────────────\u001b[0m"
+    },
+    {
+      "type": "os",
+      "key": "\u001b[31m󰣇\u001b[0m OS       : ",
+      "format": "{2} {12}"
+    },
+    {
+      "type": "kernel",
+      "key": "\u001b[33m\u001b[0m Kernel   : ",
+      "format": "{1} {2}"
+    },
+    {
+      "type": "packages",
+      "key": "\u001b[32m󰏗\u001b[0m Packages : ",
+      "format": "{pacman} (pacman)"
+    },
+    {
+      "type": "display",
+      "key": "\u001b[35m󰍹\u001b[0m Display  : ",
+      "format": "{width}x{height} in {inch}\", {refresh-rate} Hz"
+    },
+    {
+      "type": "wm",
+      "key": "\u001b[34m󰕬\u001b[0m WM       : ",
+      "format": "{pretty-name} {version} ({protocol-name})"
+    },
+    {
+      "type": "terminal",
+      "key": "\u001b[36m\u001b[0m Terminal : ",
+      "format": "{pretty-name} {version}"
+    },
+    {
+      "type": "custom",
+      "format": "\u001b[90m────────────────────────────────────────────\u001b[0m"
+    },
+    {
+      "type": "title",
+      "format": "\u001b[34m {user-name}@{host-name}\u001b[0m"
+    },
+    {
+      "type": "custom",
+      "format": "\u001b[90m────────────────────────────────────────────\u001b[0m"
+    },
+    {
+      "type": "cpu",
+      "key": "\u001b[34m\u001b[0m CPU      : ",
+      "format": "{1} ({4}) @ {7}"
+    },
+    {
+      "type": "gpu",
+      "key": "\u001b[35m󰢮\u001b[0m GPU      : ",
+      "format": "{1} {2}"
+    },
+    {
+      "type": "gpu",
+      "key": "\u001b[31m󰍛\u001b[0m Driver   : ",
+      "format": "{3}"
+    },
+    {
+      "type": "memory",
+      "key": "\u001b[36m󰍛\u001b[0m Memory   : ",
+      "format": "{1} / {2} ({3})"
+    },
+    {
+      "type": "command",
+      "key": "\u001b[33m󰔟\u001b[0m OS Age   : ",
+      "text": "echo $(( ($(date +%s) - $(stat -c %W /)) / 86400 )) days"
+    },
+    {
+      "type": "uptime",
+      "key": "\u001b[32m󰥔\u001b[0m Uptime   : ",
+      "format": "{1}d {2}h {3}m"
+    },
+    {
+      "type": "custom",
+      "format": "\u001b[90m────────────────────────────────────────────\u001b[0m"
+    },
+    {
+      "type": "colors",
+      "symbol": "circle"
+    }
+  ]
+}

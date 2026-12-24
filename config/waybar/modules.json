@@ -1,0 +1,176 @@
+{
+  "group/sys": {
+    "orientation": "horizontal",
+    "modules": ["cpu", "memory", "disk"]
+  },
+  "group/conn": {
+    "orientation": "horizontal",
+    "modules": ["network", "bluetooth"]
+  },
+  "group/hw": {
+    "orientation": "horizontal",
+    "modules": ["pulseaudio#microphone", "pulseaudio", "backlight", "battery"]
+  },
+  "custom/launcher": {
+    "format": "󰣇",
+    "tooltip": false,
+    "on-click": "rofi -show drun"
+  },
+  "custom/recording": {
+    "exec": "pgrep -x wf-recorder >/dev/null && printf '󰑊 REC' || true",
+    "interval": 2,
+    "signal": 8,
+    "tooltip": true,
+    "tooltip-format": "Screen recording active (click to stop)",
+    "on-click": "$HOME/.config/scripts/screenrecord.sh"
+  },
+  "custom/power": {
+    "format": "󰐥",
+    "tooltip": false,
+    "on-click": "$HOME/.config/scripts/powermenu.sh"
+  },
+  "niri/workspaces": {
+    "on-click": "activate",
+    "format": "{index}"
+  },
+  "niri/window": {
+    "format": "{title}",
+    "max-length": 30,
+    "separate-outputs": true
+  },
+  "clock": {
+    "interval": 30,
+    "format": "󰃭 {:%a %d %b  󰥔 %H:%M}",
+    "format-alt": "󰥔 {:%H:%M}",
+    "tooltip-format": "<tt><small>{calendar}</small></tt>"
+  },
+  "cpu": {
+    "format": " {usage}%",
+    "interval": 5,
+    "tooltip": true,
+    "tooltip-format": "CPU Frequency: {avg_frequency} GHz",
+    "on-click": "alacritty --title 'System Monitor' -e htop"
+  },
+  "memory": {
+    "format": "󰍛 {used:0.1f}G",
+    "interval": 5,
+    "tooltip": true,
+    "tooltip-format": "RAM: {used:0.1f} / {total:0.1f} GiB ({percentage}%)",
+    "on-click": "alacritty --title 'System Monitor' -e htop"
+  },
+  "disk": {
+    "interval": 60,
+    "paths": ["/"],
+    "unit": "GiB",
+    "format": "󰋊 {specific_free:0.1f}G",
+    "tooltip": true,
+    "tooltip-format": "Storage (/): {specific_free:0.1f} GiB free / {specific_total:0.1f} GiB ({percentage_used}% used)",
+    "states": {
+      "warning": 80,
+      "critical": 90
+    }
+  },
+  "mpris": {
+    "format": "󰐎 {title}",
+    "format-paused": "󰏤 {title}",
+    "max-length": 24,
+    "on-click": "playerctl play-pause",
+    "on-click-right": "playerctl next",
+    "on-click-middle": "playerctl previous",
+    "tooltip": true,
+    "tooltip-format": "{player}: {title}"
+  },
+  "tray": {
+    "spacing": 8,
+    "icon-size": 15,
+    "show-passive-items": false
+  },
+  "privacy": {
+    "icon-size": 14,
+    "transition-duration": 0,
+    "modules": [
+      {
+        "type": "screenshare",
+        "tooltip": false
+      }
+    ],
+    "ignore": [
+      {
+        "type": "screenshare",
+        "name": "obs"
+      }
+    ]
+  },
+  "network": {
+    "format-icons": {
+      "wifi": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+      "ethernet": "󰈀",
+      "disabled": "󰤭",
+      "disconnected": "󰤩"
+    },
+    "format-wifi": "{icon}",
+    "format-ethernet": "{icon}",
+    "format-disconnected": "{icon}",
+    "format-disabled": "{icon}",
+    "interval": 10,
+    "tooltip-format": "{essid}\t{gwaddr}",
+    "on-click": "alacritty --title nmtui -e nmtui",
+    "on-click-right": "nm-connection-editor",
+    "tooltip": true,
+    "max-length": 20
+  },
+  "bluetooth": {
+    "interval": 10,
+    "format-on": "󰂯",
+    "format-off": "󰂲",
+    "format-disabled": "󰂲",
+    "format-connected": "󰂱",
+    "format-no-controller": "󰂯",
+    "tooltip": true,
+    "tooltip-format": "{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_address}",
+    "tooltip-format-enumerate-connected-battery": "{device_address} | Battery: {device_battery_percentage}%",
+    "on-click": "rfkill toggle bluetooth",
+    "on-click-right": "alacritty --title Bluetooth -e bluetui"
+  },
+  "pulseaudio#microphone": {
+    "format": "{format_source}",
+    "format-source": "󰍬",
+    "format-source-muted": "󰍭",
+    "on-click": "pactl set-source-mute @DEFAULT_SOURCE@ toggle",
+    "on-click-right": "alacritty --title 'Audio Mixer' -e wiremix -v input",
+    "tooltip": false
+  },
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-icons": ["󰕿", "󰖀", "󰕾"],
+    "format-muted": "󰝟",
+    "on-click-right": "alacritty --title 'Audio Mixer' -e wiremix -v output",
+    "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+    "reverse-scrolling": true,
+    "tooltip": true,
+    "tooltip-format": "Volume: {volume}%\n{desc}",
+    "ignored-sinks": ["Easy Effects Sink"]
+  },
+  "backlight": {
+    "format": "{icon} {percent}%",
+    "format-icons": ["󰃚", "󰃛", "󰃜", "󰃝", "󰃞", "󰃟", "󰃠"],
+    "reverse-scrolling": true,
+    "smooth-scrolling-threshold": 0.2,
+    "tooltip": false
+  },
+  "battery": {
+    "interval": 15,
+    "states": {
+      "critical": 10
+    },
+    "format": "{icon} {capacity}%",
+    "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+    "format-charging": "󰂄 {capacity}%",
+    "format-plugged": "󰚥 {capacity}%",
+    "format-critical": "󰂃 {capacity}%",
+    "tooltip": true,
+    "tooltip-format": "Charge: {capacity}%",
+    "tooltip-format-charging": "Charging: {capacity}%"
+  }
+}

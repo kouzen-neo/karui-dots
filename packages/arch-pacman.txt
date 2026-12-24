@@ -1,0 +1,66 @@
+# Official Arch Linux packages required by this Niri dotfiles setup.
+# Lines starting with '#' and blank lines are ignored by bootstrap-arch.sh.
+
+# Desktop & Niri compositor
+niri
+xdg-desktop-portal-gnome
+xdg-desktop-portal-gtk
+xorg-xwayland
+xwayland-satellite
+mate-polkit
+waybar
+rofi
+mako
+gtklock
+swayidle
+awww
+cliphist
+wl-clipboard
+wl-clip-persist
+grim
+slurp
+wf-recorder
+brightnessctl
+playerctl
+libnotify
+pipewire
+pipewire-alsa
+pipewire-pulse
+wireplumber
+wiremix
+bluetui
+htop
+imagemagick
+ffmpeg
+xsettingsd
+qt6-wayland
+
+# Terminal & Shell
+alacritty
+fastfetch
+fish
+starship
+eza
+bat
+ripgrep
+dust
+
+# File & Document Tools
+yazi
+zathura
+zathura-pdf-mupdf
+thunar
+
+# Media
+mpv
+cava
+
+# Fonts & Build Essentials
+ttf-jetbrains-mono-nerd
+ttf-nerd-fonts-symbols
+ttf-liberation
+noto-fonts-emoji
+git
+base-devel
+curl
+unzip

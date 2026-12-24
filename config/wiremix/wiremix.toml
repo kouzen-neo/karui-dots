@@ -1,0 +1,6 @@
+# Wiremix configuration
+# Allow closing the mixer with Esc in addition to q.
+
+keybindings = [
+  { key = "Esc", action = "Exit" },
+]

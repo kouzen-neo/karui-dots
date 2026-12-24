@@ -1,0 +1,24 @@
+{
+  "reload_style_on_change": true,
+  "toggle": true,
+  "layer": "top",
+  "position": "top",
+  "height": 30,
+  "margin-top": 8,
+  "margin-bottom": 0,
+  "margin-left": 8,
+  "margin-right": 8,
+  "spacing": 6,
+  "include": ["~/.config/waybar/modules.json"],
+  "modules-left": ["custom/launcher", "niri/workspaces", "niri/window", "mpris"],
+  "modules-center": ["clock"],
+  "modules-right": [
+    "custom/recording",
+    "privacy",
+    "tray",
+    "group/sys",
+    "group/conn",
+    "group/hw",
+    "custom/power"
+  ]
+}

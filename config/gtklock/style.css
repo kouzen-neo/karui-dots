@@ -1,0 +1,28 @@
+window {
+   background-color: #2D353B;
+   background-size: cover;
+   background-repeat: no-repeat;
+   background-position: center;
+   color: #D3C6AA;
+   font-family: "JetBrainsMono Nerd Font Propo", sans-serif;
+}
+
+#window-box {
+   background-color: rgba(45, 53, 59, 0.9);
+   border: 2px solid #A7C080;
+   padding: 24px 32px;
+}
+
+#input-field {
+   background-color: #343F44;
+   color: #D3C6AA;
+   border: 1px solid #5C6A72;
+   padding: 6px 10px;
+}
+
+#unlock-button {
+   background-color: #A7C080;
+   color: #2D353B;
+   font-weight: bold;
+   padding: 6px 14px;
+}

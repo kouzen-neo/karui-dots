@@ -1,0 +1,37 @@
+set selection-clipboard         clipboard
+set notification-error-bg       "#675356"
+set notification-error-fg       "#948889"
+set notification-warning-bg     "#788674"
+set notification-warning-fg     "#323231"
+set notification-bg             "#323231"
+set notification-fg             "#948889"
+
+set completion-bg               "#323231"
+set completion-fg               "#A8836F"
+set completion-group-bg         "#323231"
+set completion-group-fg         "#A8836F"
+set completion-highlight-bg     "#A8836F"
+set completion-highlight-fg     "#323231"
+
+set index-bg                    "#323231"
+set index-fg                    "#948889"
+set index-active-bg             "#A8836F"
+set index-active-fg             "#323231"
+
+set inputbar-bg                 "#323231"
+set inputbar-fg                 "#948889"
+
+set statusbar-bg                "#323231"
+set statusbar-fg                "#948889"
+
+set highlight-color             "#788674"
+set highlight-active-color      "#5F6A6A"
+
+set default-bg                  "#0E1212"
+set default-fg                  "#BAB1B2"
+set render-loading              true
+set render-loading-bg           "#0E1212"
+set render-loading-fg           "#BAB1B2"
+
+set recolor-lightcolor          "#0E1212"
+set recolor-darkcolor           "#BAB1B2"

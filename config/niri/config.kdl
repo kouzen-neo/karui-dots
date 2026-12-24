@@ -1,0 +1,473 @@
+// Startup Applications
+spawn-sh-at-startup "/usr/lib/mate-polkit/polkit-mate-authentication-agent-1 &"
+spawn-at-startup "awww-daemon"
+spawn-sh-at-startup "$HOME/.config/scripts/wallpaper-restore.sh"
+spawn-at-startup "waybar"
+spawn-sh-at-startup "$HOME/.config/scripts/idle-mode.sh apply"
+spawn-sh-at-startup "$HOME/.config/scripts/low-battery-notify.sh"
+spawn-sh-at-startup "wl-paste --type text --watch cliphist store"
+spawn-sh-at-startup "wl-paste --type image --watch cliphist store"
+spawn-at-startup "wl-clip-persist" "--clipboard" "regular"
+
+// General Settings
+prefer-no-csd
+screenshot-path "~/Pictures/Screenshots/%Y-%m-%d %H-%M-%S.png"
+
+// Keep native 1x scale on built-in laptop displays (prevent 1.25x auto-scaling on 14" 1080p)
+output "eDP-1" {
+    scale 1
+}
+
+input {
+    keyboard {
+        xkb {
+            layout "us"
+            options "caps:escape"
+        }
+    }
+
+    touchpad {
+        tap
+        natural-scroll
+    }
+
+    focus-follows-mouse
+    workspace-auto-back-and-forth
+}
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+cursor {
+    hide-when-typing
+    hide-after-inactive-ms 5000
+}
+
+overview {
+    backdrop-color "#1E1E2E"
+    workspace-shadow {
+        off
+    }
+}
+
+blur {
+    passes 2
+    offset 3.0
+    noise 0.02
+}
+
+layer-rule {
+    match namespace="^awww-daemon$"
+    place-within-backdrop true
+}
+
+layer-rule {
+    match namespace="^mpvpaper$"
+    place-within-backdrop true
+}
+
+binds {
+    // Shortcuts Panel
+    MOD+SHIFT+ESCAPE                    { show-hotkey-overlay; }
+
+    // Application Shortcuts
+    MOD+RETURN                          hotkey-overlay-title="Open Terminal: alacritty" { spawn-sh "alacritty"; }
+    MOD+T                               hotkey-overlay-title="Open Terminal: alacritty" { spawn-sh "alacritty"; }
+    MOD+SHIFT+Q                         hotkey-overlay-title="Lock Screen: gtklock" { spawn-sh "gtklock"; }
+    MOD+SPACE                           hotkey-overlay-title="Open App Launcher: rofi" { spawn-sh "rofi -show drun"; }
+    ALT+TAB                             hotkey-overlay-title="Switch Window: rofi" { spawn-sh "rofi -show window"; }
+    MOD+V                               hotkey-overlay-title="Clipboard History" { spawn-sh "cliphist list | rofi -dmenu -p 'Clipboard' | cliphist decode | wl-copy"; }
+    MOD+I                               hotkey-overlay-title="Idle Timeout (60m / 120m / None)" { spawn-sh "$HOME/.config/scripts/idle-mode.sh"; }
+    MOD+O                               hotkey-overlay-title="Settings Menu" { spawn-sh "$HOME/.config/scripts/settings.sh"; }
+    MOD+X                               hotkey-overlay-title="Power Menu" { spawn-sh "$HOME/.config/scripts/powermenu.sh"; }
+    MOD+B                               hotkey-overlay-title="Open Browser" { spawn-sh "$HOME/.config/scripts/open-browser.sh"; }
+    MOD+SHIFT+K                         hotkey-overlay-title="Open KDE Connect" { spawn "kdeconnect-app"; }
+    MOD+E                               hotkey-overlay-title="File Manager: Thunar" { spawn-sh "thunar"; }
+    MOD+SHIFT+E                         hotkey-overlay-title="File Manager: Yazi" { spawn-sh "alacritty -e yazi"; }
+    MOD+W                               hotkey-overlay-title="Open Wallpaper Selector" { spawn-sh "$HOME/.config/scripts/bgselector.sh"; }
+
+    // Media Keys
+    XF86AudioRaiseVolume                allow-when-locked=true { spawn-sh "$HOME/.config/scripts/media-control.sh volume_up"; }
+    XF86AudioLowerVolume                allow-when-locked=true { spawn-sh "$HOME/.config/scripts/media-control.sh volume_down"; }
+    XF86MonBrightnessUp                 allow-when-locked=true { spawn-sh "$HOME/.config/scripts/media-control.sh brightness_up"; }
+    XF86MonBrightnessDown               allow-when-locked=true { spawn-sh "$HOME/.config/scripts/media-control.sh brightness_down"; }
+    XF86AudioMute                       allow-when-locked=true { spawn-sh "$HOME/.config/scripts/media-control.sh volume_mute"; }
+    XF86AudioMicMute                    allow-when-locked=true { spawn-sh "$HOME/.config/scripts/media-control.sh mic_mute"; }
+    XF86AudioNext                       allow-when-locked=true { spawn-sh "$HOME/.config/scripts/media-control.sh next_track"; }
+    XF86AudioPause                      allow-when-locked=true { spawn-sh "$HOME/.config/scripts/media-control.sh play_pause"; }
+    XF86AudioPlay                       allow-when-locked=true { spawn-sh "$HOME/.config/scripts/media-control.sh play_pause"; }
+    XF86AudioPrev                       allow-when-locked=true { spawn-sh "$HOME/.config/scripts/media-control.sh prev_track"; }
+
+    // Window Management
+    MOD+Q                               { close-window; }
+
+    MOD+H                               { focus-column-left; }
+    MOD+J                               { focus-workspace-down; }
+    MOD+K                               { focus-workspace-up; }
+    MOD+L                               { focus-column-right; }
+
+    MOD+LEFT                            { focus-column-left; }
+    MOD+DOWN                            { focus-window-or-workspace-down; }
+    MOD+UP                              { focus-window-or-workspace-up; }
+    MOD+RIGHT                           { focus-column-right; }
+
+    // Move windows within workspace
+    MOD+SHIFT+LEFT                      { move-column-left; }
+    MOD+SHIFT+DOWN                      { move-window-down; }
+    MOD+SHIFT+UP                        { move-window-up; }
+    MOD+SHIFT+RIGHT                     { move-column-right; }
+
+    MOD+SHIFT+H                         { move-column-left; }
+    MOD+SHIFT+J                         { move-column-to-workspace-down; }
+    MOD+SHIFT+U                         { move-column-to-workspace-up; }
+    MOD+SHIFT+L                         { move-column-right; }
+
+    // Move to workspace edges
+    MOD+SHIFT+HOME                      { move-column-to-first; }
+    MOD+SHIFT+END                       { move-column-to-last; }
+
+    MOD+HOME                            { focus-column-first; }
+    MOD+END                             { focus-column-last; }
+
+    // Monitor Management - Move between monitors
+    MOD+CTRL+LEFT                       { focus-monitor-left; }
+    MOD+CTRL+RIGHT                      { focus-monitor-right; }
+    MOD+CTRL+UP                         { focus-monitor-up; }
+    MOD+CTRL+DOWN                       { focus-monitor-down; }
+
+    MOD+CTRL+H                          { focus-monitor-left; }
+    MOD+CTRL+L                          { focus-monitor-right; }
+    MOD+CTRL+K                          { focus-monitor-up; }
+    MOD+CTRL+J                          { focus-monitor-down; }
+
+    // Move windows to different monitors
+    MOD+SHIFT+CTRL+LEFT                 { move-column-to-monitor-left; }
+    MOD+SHIFT+CTRL+RIGHT                { move-column-to-monitor-right; }
+    MOD+SHIFT+CTRL+UP                   { move-column-to-monitor-up; }
+    MOD+SHIFT+CTRL+DOWN                 { move-column-to-monitor-down; }
+
+    MOD+SHIFT+CTRL+H                    { move-column-to-monitor-left; }
+    MOD+SHIFT+CTRL+L                    { move-column-to-monitor-right; }
+    MOD+SHIFT+CTRL+K                    { move-column-to-monitor-up; }
+    MOD+SHIFT+CTRL+J                    { move-column-to-monitor-down; }
+
+    // Workspace Management
+    MOD+ESCAPE                          hotkey-overlay-title="Open Overview" repeat=false { toggle-overview; }
+    MOD+WHEELSCROLLDOWN                 cooldown-ms=100 { focus-workspace-down; }
+    MOD+WHEELSCROLLUP                   cooldown-ms=100 { focus-workspace-up; }
+
+    // Move windows to different workspaces - using wheel matches K/J pattern
+    MOD+SHIFT+WHEELSCROLLDOWN           cooldown-ms=100 { move-column-to-workspace-down; }
+    MOD+SHIFT+WHEELSCROLLUP             cooldown-ms=100 { move-column-to-workspace-up; }
+
+    // Column navigation with mouse
+    MOD+WHEELSCROLLRIGHT                { focus-column-right; }
+    MOD+WHEELSCROLLLEFT                 { focus-column-left; }
+    MOD+CTRL+WHEELSCROLLRIGHT           { move-column-right; }
+    MOD+CTRL+WHEELSCROLLLEFT            { move-column-left; }
+
+    // Numbered Workspaces
+    MOD+1                               { focus-workspace 1; }
+    MOD+2                               { focus-workspace 2; }
+    MOD+3                               { focus-workspace 3; }
+    MOD+4                               { focus-workspace 4; }
+    MOD+5                               { focus-workspace 5; }
+    MOD+6                               { focus-workspace 6; }
+    MOD+7                               { focus-workspace 7; }
+    MOD+8                               { focus-workspace 8; }
+    MOD+9                               { focus-workspace 9; }
+
+    // Move windows to numbered workspaces with MOD+SHIFT
+    MOD+SHIFT+1                         { move-column-to-workspace 1; }
+    MOD+SHIFT+2                         { move-column-to-workspace 2; }
+    MOD+SHIFT+3                         { move-column-to-workspace 3; }
+    MOD+SHIFT+4                         { move-column-to-workspace 4; }
+    MOD+SHIFT+5                         { move-column-to-workspace 5; }
+    MOD+SHIFT+6                         { move-column-to-workspace 6; }
+    MOD+SHIFT+7                         { move-column-to-workspace 7; }
+    MOD+SHIFT+8                         { move-column-to-workspace 8; }
+    MOD+SHIFT+9                         { move-column-to-workspace 9; }
+
+    MOD+TAB                             { focus-workspace-previous; }
+
+    // Stack windows vertically in the same column (vertical split)
+    MOD+COMMA                           { consume-window-into-column; }
+    MOD+PERIOD                          { expel-window-from-column; }
+
+    // Layout Controls
+    MOD+C                               { center-column; }
+    MOD+CTRL+C                          { center-visible-columns; }
+    MOD+BRACKETLEFT                     { set-column-width "-10%"; }
+    MOD+BRACKETRIGHT                    { set-column-width "+10%"; }
+    MOD+MINUS                           { set-column-width "-10%"; }
+    MOD+EQUAL                           { set-column-width "+10%"; }
+    MOD+SHIFT+BRACKETLEFT               { set-window-height "-10%"; }
+    MOD+SHIFT+BRACKETRIGHT              { set-window-height "+10%"; }
+    MOD+SHIFT+MINUS                     { set-window-height "-10%"; }
+    MOD+SHIFT+EQUAL                     { set-window-height "+10%"; }
+
+    // Window resizing with mouse
+    MOD+CTRL+WHEELSCROLLDOWN            { set-window-height "-5%"; }
+    MOD+CTRL+WHEELSCROLLUP              { set-window-height "+5%"; }
+
+    // Window Modes
+    MOD+SHIFT+T                         { toggle-window-floating; }
+    MOD+F                               { fullscreen-window; }
+    MOD+M                               { maximize-column; }
+    // Move floating window with keyboard
+    MOD+ALT+LEFT                        { spawn "niri" "msg" "action" "move-floating-window" "-x" "-40"; }
+    MOD+ALT+RIGHT                       { spawn "niri" "msg" "action" "move-floating-window" "-x" "+40"; }
+    MOD+ALT+UP                          { spawn "niri" "msg" "action" "move-floating-window" "-y" "-40"; }
+    MOD+ALT+DOWN                        { spawn "niri" "msg" "action" "move-floating-window" "-y" "+40"; }
+    // MOD+W                               { toggle-column-tabbed-display; }
+
+    // Utils
+    MOD+S                               hotkey-overlay-title="Screenshot: full screen + clipboard" { spawn-sh "$HOME/.config/scripts/screenshot.sh full"; }
+    MOD+SHIFT+S                         hotkey-overlay-title="Screenshot: region + clipboard" { spawn-sh "$HOME/.config/scripts/screenshot.sh region"; }
+    MOD+CTRL+S                          { screenshot-window write-to-disk=true; }
+    MOD+SHIFT+G                         hotkey-overlay-title="Screen Record: toggle" { spawn-sh "$HOME/.config/scripts/screenrecord.sh"; }
+    MOD+P                               hotkey-overlay-title="Color Picker" { spawn-sh "$HOME/.config/scripts/colorpicker.sh"; }
+
+    // Application Restarts
+    MOD+ALT+W                           { spawn "sh" "-c" "pgrep -x waybar >/dev/null && killall waybar || waybar &"; }
+    // use with toggle in waybar (doens't restart if not running)
+    // MOD+ALT+W                           { spawn "killall" "-SIGUSR1" "waybar"; }
+}
+
+// Layout Settings
+layout {
+    gaps 8
+    center-focused-column "on-overflow"
+    background-color "transparent"
+
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+
+    focus-ring {
+        off
+        width 0
+        active-color "#2D353B"
+    }
+
+    border {
+        width 2
+        active-color "#5F6A6A"
+        inactive-color "#685F60"
+    }
+
+    insert-hint {
+        off
+        color "#0E1212"
+    }
+
+    struts {}
+
+}
+
+// Animation Settings
+animations {
+    workspace-switch {
+        spring damping-ratio=1.0 stiffness=1200 epsilon=0.0001
+    }
+    window-open {
+        duration-ms 120
+        curve "ease-out-quad"
+    }
+    window-close {
+        duration-ms 120
+        curve "ease-out-cubic"
+    }
+    horizontal-view-movement {
+        spring damping-ratio=1.0 stiffness=1200 epsilon=0.0001
+    }
+    window-movement {
+        spring damping-ratio=1.0 stiffness=1100 epsilon=0.0001
+    }
+    window-resize {
+        spring damping-ratio=1.0 stiffness=1200 epsilon=0.0001
+    }
+    config-notification-open-close {
+        spring damping-ratio=0.7 stiffness=1400 epsilon=0.001
+    }
+    screenshot-ui-open {
+        duration-ms 150
+        curve "ease-out-quad"
+    }
+    overview-open-close {
+        spring damping-ratio=1.0 stiffness=1100 epsilon=0.0001
+    }
+}
+
+// Window Rules
+// Application-specific rules
+window-rule {
+    match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+    open-floating true
+}
+
+window-rule {
+    match app-id=r#"firefox"#
+    match app-id=r#"google-chrome"#
+    match app-id=r#"code"#
+    match app-id=r#"obsidian$"#
+    open-maximized true
+}
+
+// File dialogs - Open/Save/Select
+window-rule {
+    match title=r#".*(Open|Save|Select).*"#
+    open-floating true
+    default-column-width { proportion 0.0; }
+    max-width 800
+    max-height 1000
+}
+
+window-rule {
+    match title=r#".*File.*"#
+    open-floating true
+    default-column-width { proportion 0.0; }
+    max-width 800
+    max-height 1000
+}
+
+window-rule {
+    match app-id=r#"org\.gtk\.FileChooserDialog"#
+    open-floating true
+    default-column-width { proportion 0.0; }
+    max-width 800
+    max-height 1000
+}
+
+window-rule {
+    match title=r#".*Sign in - Google Accounts — Mozilla Firefox"#
+    open-floating true
+}
+
+// System dialogs
+window-rule {
+    match title=r#".*(Dialog|Properties|Preferences|Settings|Rename).*"#
+    open-floating true
+}
+
+window-rule {
+    match app-id=r#"zenity"#
+    open-floating true
+}
+
+// Authentication dialogs
+window-rule {
+    match app-id=r#"org\.kde\.polkit-kde-authentication-agent-1"#
+    open-floating true
+}
+
+window-rule {
+    match title=r#".*Authentication.*"#
+    open-floating true
+}
+
+// Password managers
+window-rule {
+    match app-id=r#"org\.keepassxc\.KeePassXC"# title=r#".*Auto-Type.*"#
+    open-floating true
+}
+
+window-rule {
+    match app-id=r#"Bitwarden"# title=r#".*unlock.*"#
+    open-floating true
+}
+
+// Notification and system utilities
+window-rule {
+    match app-id=r#"nm-connection-editor"#
+    open-floating true
+}
+
+window-rule {
+    match app-id=r#"Alacritty"# title=r#"^(nmtui|Audio Mixer|Bluetooth|Displays)$"#
+    open-floating true
+    default-column-width { fixed 760; }
+    default-window-height { fixed 500; }
+}
+
+window-rule {
+    match app-id=r#"Alacritty"# title=r#"^System Monitor$"#
+    open-floating true
+    default-column-width { fixed 960; }
+    default-window-height { fixed 620; }
+}
+
+window-rule {
+    match app-id=r#"blueman-manager"#
+    open-floating true
+}
+
+window-rule {
+    match app-id=r#"pavucontrol"#
+    open-floating true
+}
+
+// Steam dialogs
+window-rule {
+    match app-id=r#"steam"# title=r#".*(Friends|Settings|Properties).*"#
+    open-floating true
+}
+
+// Global window appearance
+window-rule {
+    geometry-corner-radius 0
+    clip-to-geometry true
+    draw-border-with-background false
+    background-effect {
+        blur true
+    }
+}
+
+// Global window transparency (keep Alacritty background-only opacity and browsers solid)
+window-rule {
+    exclude app-id=r#"google-chrome"#
+    exclude app-id=r#"chromium"#
+    exclude app-id=r#"firefox"#
+    exclude app-id=r#"Alacritty"#
+    exclude app-id=r#"zen"#
+    opacity 0.85
+}
+
+// Environment Variables
+environment {
+    DISPLAY null
+    ELECTRON_OZONE_PLATFORM_HINT "auto"
+    XDG_SESSION_TYPE "wayland"
+    XDG_CURRENT_DESKTOP "niri"
+
+    // Wayland Platform Settings
+    QT_QPA_PLATFORM "wayland"
+    QT_QPA_PLATFORMTHEME "gtk3"
+    QT_QPA_PLATFORMTHEME_QT6 "gtk3"
+    QT_WAYLAND_DISABLE_WINDOWDECORATION "1"
+    QT_AUTO_SCREEN_SCALE_FACTOR "1"
+
+    // GTK Settings
+    GDK_BACKEND "wayland,x11"
+
+    // Firefox Wayland
+    MOZ_ENABLE_WAYLAND "1"
+    MOZ_DBUS_REMOTE "1"
+
+    // Java Applications
+    _JAVA_AWT_WM_NONREPARENTING "1"
+
+    // SDL Applications
+    SDL_VIDEODRIVER "wayland"
+
+    // CLUTTER Applications
+    CLUTTER_BACKEND "wayland"
+
+    // Hardware video acceleration (uncomment for AMD GPUs if Mesa auto-detection is not enough)
+    // VDPAU_DRIVER "radeonsi"
+    // LIBVA_DRIVER_NAME "radeonsi"
+}
+

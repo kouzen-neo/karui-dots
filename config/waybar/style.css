@@ -1,0 +1,164 @@
+@import "./colors.css";
+
+* {
+  font-family: "JetBrainsMono Nerd Font Propo";
+  font-size: 13px;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+window#waybar {
+  background: transparent;
+  color: @foreground;
+}
+
+/* Boxed / segmented cards */
+#custom-launcher,
+#custom-power,
+#workspaces,
+#window,
+#mpris,
+#clock,
+#custom-recording,
+#privacy,
+#tray,
+#sys,
+#conn,
+#hw {
+  background: alpha(@background, 0.9);
+  border: 1px solid alpha(@foreground, 0.22);
+  color: @foreground;
+}
+
+window#waybar.empty #window {
+  background: transparent;
+  border: none;
+}
+
+#custom-launcher {
+  color: @foreground;
+  padding: 0 11px;
+  font-size: 15px;
+}
+
+#custom-power {
+  color: @foreground;
+  padding: 0 10px;
+}
+
+#workspaces {
+  padding: 0 2px;
+}
+
+#workspaces button {
+  color: @foreground;
+  padding: 0 9px;
+  margin: 2px;
+  background: transparent;
+}
+
+#workspaces button:hover {
+  background: alpha(@foreground, 0.12);
+}
+
+#workspaces button.focused,
+#workspaces button.active {
+  background: @color2;
+  color: @background;
+  font-weight: bold;
+}
+
+#window {
+  padding: 0 10px;
+  color: @foreground;
+}
+
+#mpris {
+  padding: 0 10px;
+  color: @foreground;
+}
+
+#clock {
+  padding: 0 14px;
+  color: @foreground;
+  font-weight: bold;
+}
+
+#privacy {
+  padding: 0 8px;
+  color: @color3;
+}
+
+#custom-recording {
+  padding: 0 10px;
+  color: @color1;
+  border-color: @color1;
+  font-weight: bold;
+}
+
+#tray {
+  padding: 0 8px;
+}
+
+#sys,
+#conn,
+#hw {
+  padding: 0 4px;
+}
+
+#cpu,
+#memory,
+#disk,
+#network,
+#bluetooth,
+#pulseaudio,
+#pulseaudio.microphone,
+#backlight,
+#battery {
+  padding: 0 7px;
+  color: @foreground;
+}
+
+#custom-launcher:hover,
+#custom-power:hover,
+#custom-recording:hover,
+#clock:hover,
+#mpris:hover,
+#cpu:hover,
+#memory:hover,
+#disk:hover,
+#network:hover,
+#bluetooth:hover,
+#pulseaudio:hover,
+#pulseaudio.microphone:hover,
+#backlight:hover {
+  opacity: 0.75;
+}
+
+/* Muted / disabled states */
+#network.disabled,
+#bluetooth.disabled,
+#pulseaudio.sink-muted:not(.microphone),
+#pulseaudio.microphone.source-muted {
+  opacity: 0.5;
+}
+
+/* Critical warnings */
+#disk.critical,
+#battery.critical {
+  color: @color1;
+}
+
+#battery.charging {
+  color: @color2;
+}
+
+tooltip {
+  background: @background;
+  border: 1px solid alpha(@foreground, 0.25);
+}
+tooltip * {
+  color: @foreground;
+  margin: 2px;
+  background: @background;
+}

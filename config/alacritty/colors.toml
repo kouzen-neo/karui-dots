@@ -1,0 +1,26 @@
+# wallust.toml needs to include this
+# alacritty = { template = 'alacritty.toml', target = '~/.config/alacritty/colors.toml' }
+# and alacritty.toml should import that file under [general]
+[colors.primary]
+background = "#0E1212"
+foreground = "#BAB1B2"
+
+[colors.normal]
+black   = "#323231"
+red     = "#675356"
+green   = "#5F6A6A"
+yellow  = "#788674"
+blue    = "#A8836F"
+magenta = "#6694B6"
+cyan    = "#C7C9C4"
+white   = "#948889"
+
+[colors.bright]
+black   = "#685F60"
+red     = "#675356"
+green   = "#5F6A6A"
+yellow  = "#788674"
+blue    = "#A8836F"
+magenta = "#6694B6"
+cyan    = "#C7C9C4"
+white   = "#948889"

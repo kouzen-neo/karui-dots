@@ -1,0 +1,7 @@
+# AUR packages required by this Niri dotfiles setup.
+# Installed via yay or paru by bootstrap-arch.sh.
+
+wallust
+
+# Optional: uncomment for animated video wallpapers (.mp4/.mkv/.webm)
+# mpvpaper
